@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Backend Assignment</title>
+</head>
+<body>
+
+    <h1>Backend Assignment Demo</h1>
+
+    <h2>Register User</h2>
+    <input type="text" id="regName" placeholder="Name">
+    <input type="email" id="regEmail" placeholder="Email">
+    <input type="password" id="regPassword" placeholder="Password">
+    <button onclick="registerUser()">Register</button>
+
+    <hr>
+
+    <h2>Login User</h2>
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button onclick="loginUser()">Login</button>
+
+    <hr>
+
+    <h2>Create Task</h2>
+    <input type="text" id="taskTitle" placeholder="Task Title">
+    <input type="text" id="taskDescription" placeholder="Task Description">
+    <button onclick="createTask()">Create Task</button>
+
+    <hr>
+
+    <h2>All Tasks</h2>
+    <button onclick="getTasks()">Load Tasks</button>
+
+    <pre id="output"></pre>
+
+<script>
+
+async function registerUser() {
+
+    const response = await fetch(
+        "http://localhost:5000/api/auth/register",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type":"application/json"
+            },
+            body: JSON.stringify({
+                name: document.getElementById("regName").value,
+                email: document.getElementById("regEmail").value,
+                password: document.getElementById("regPassword").value
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    document.getElementById("output").innerText =
+        JSON.stringify(data,null,2);
+}
+
+async function loginUser() {
+
+    const response = await fetch(
+        "http://localhost:5000/api/auth/login",
+        {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body: JSON.stringify({
+                email: document.getElementById("loginEmail").value,
+                password: document.getElementById("loginPassword").value
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    document.getElementById("output").innerText =
+        JSON.stringify(data,null,2);
+}
+
+async function createTask() {
+
+    const response = await fetch(
+        "http://localhost:5000/api/tasks",
+        {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body: JSON.stringify({
+                title: document.getElementById("taskTitle").value,
+                description: document.getElementById("taskDescription").value
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    document.getElementById("output").innerText =
+        JSON.stringify(data,null,2);
+}
+
+async function getTasks() {
+
+    const response =
+        await fetch("http://localhost:5000/api/tasks");
+
+    const data = await response.json();
+
+    document.getElementById("output").innerText =
+        JSON.stringify(data,null,2);
+}
+
+</script>
+
+</body>
+</html>
